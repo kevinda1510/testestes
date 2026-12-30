@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   FlatList,
   StyleSheet,
-  Alert,
 } from 'react-native';
 
 export default function App() {
@@ -18,8 +17,24 @@ export default function App() {
   const [idEdit, setIdEdit] = useState(null);
 
   const simpanCatatan = () => {
-    if (!judul.trim() || !isi.trim()) {
-      Alert.alert('Peringatan', 'Judul dan isi harus diisi.');
+    const judulKosong = !judul.trim();
+    const catatanKosong = !isi.trim();
+
+    if (judulKosong && catatanKosong) {
+      Alert.alert(
+        'Peringatan',
+        'Tolong isi judul.\nTolong isi catatan.'
+      );
+      return;
+    }
+
+    if (judulKosong) {
+      Alert.alert('Peringatan', 'Tolong isi judul.');
+      return;
+    }
+
+    if (catatanKosong) {
+      Alert.alert('Peringatan', 'Tolong isi catatan.');
       return;
     }
 
